@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toughest — Shift-Ready Training, Mobility &amp; Macro Tracker</title>
+  <meta name="description" content="Toughest is an offline-first Android fitness, mobility, and nutrition tracker engineered for shift workers, joint longevity, and daily execution." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --crimson: #dc2626;
+      --crimson-soft: rgba(220, 38, 38, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(220, 38, 38, 0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    nav a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--text); }
+    .hero {
+      padding: 48px 0 36px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--crimson-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 660px;
+      color: var(--secondary);
+      font-size: 1.08rem;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--text);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 0.93rem;
+    }
+    .privacy-banner {
+      margin-top: 32px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .privacy-banner strong {
+      color: var(--emerald);
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .privacy-banner p {
+      margin: 0;
+      color: var(--secondary);
+      max-width: 580px;
+      font-size: 0.95rem;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="22" fill="#0F172A" />
+          <path fill="#DC2626" d="M54,18 L82,30 L82,60 C82,76 68,86 54,92 C40,86 26,76 26,60 L26,30 Z" />
+          <path fill="#1E293B" d="M54,25 L75,34 L75,59 C75,71 64,79 54,84 C44,79 33,71 33,59 L33,34 Z" />
+          <path fill="#F8FAFC" d="M38,39 L70,39 L70,47 L58,47 L58,72 L50,72 L50,47 L38,47 Z" />
+          <path fill="#DC2626" d="M50,67 L58,64 L58,72 L50,72 Z" />
+        </svg>
+        <div>
+          <div class="brand-name">Toughest</div>
+          <div class="brand-sub">by AB Craft • Android</div>
+        </div>
+      </div>
+      <nav>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:ab-craft/contact@slmail.me">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Offline-First Android Fitness Tracker</div>
+      <h1>Shift-ready training, mobility, and macros — built for daily execution.</h1>
+      <p class="lead">
+        Toughest combines 7 shift-worker cut blueprints, calendar-aware custom sprints, built-in workout &amp; mobility
+        timers, live macro tracking, and full JSON plan customization — all stored privately on your device with zero
+        account required.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="privacy-policy.html">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="mailto:ab-craft/contact@slmail.me">Contact Support</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Key features">
+      <div class="card">
+        <h3>7 Built-In Shift Blueprints</h3>
+        <p>Pre-built schedules for Default Low-Impact Cut, Workweek Grind, Workweek Express, 9-to-5, 6-to-2, 2-to-10, and Night Shift.</p>
+      </div>
+      <div class="card">
+        <h3>Calendar-Aware Sprints</h3>
+        <p>Run a 30-day cut or customize sprints from 1 to 365 days mapped to real days of the week, with daily weight &amp; body-fat % charts.</p>
+      </div>
+      <div class="card">
+        <h3>Built-In Timers</h3>
+        <p>Rest timer (20s / 60s / 75s / 90s), Interval timer, and guided 20-minute Mobility timer with Sunday 2x Deep Recovery Mode.</p>
+      </div>
+      <div class="card">
+        <h3>Live Macro &amp; Hydration Rings</h3>
+        <p>Calories, protein, carbs, fat, and water intake update in real time as you check off meals, backed by 1-for-1 Macro Swaps.</p>
+      </div>
+      <div class="card">
+        <h3>Editable Plans &amp; JSON Export</h3>
+        <p>Customize any workout day, mobility sequence, or meal plan, save multiple blueprints, and import or export JSON backups anytime.</p>
+      </div>
+      <div class="card">
+        <h3>100% Core Features Free</h3>
+        <p>Every preset, timer, and editor is free. Optional one-time $1.99 upgrade permanently removes all banner and interstitial ads.</p>
+      </div>
+    </section>
+
+    <section class="privacy-banner">
+      <div>
+        <strong>Privacy-First Architecture</strong>
+        <p>
+          Your workouts, weigh-ins, body-fat logs, and custom plans never leave your device. No account creation, no
+          tracking servers.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="privacy-policy.html">View Privacy Policy</a>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 AB Craft — Toughest (<code>com.toughest.app</code>)</div>
+      <div>
+        <a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="mailto:ab-craft/contact@slmail.me">ab-craft/contact@slmail.me</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
